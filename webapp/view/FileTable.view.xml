@@ -1,0 +1,83 @@
+<mvc:View
+    controllerName="fileupload.controller.FileTable"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:u="sap.ui.unified"
+    xmlns="sap.m"
+>
+    <Page
+        id="_IDGenPage"
+        title="{i18n>title}"
+    >
+        <content>
+		<Breadcrumbs
+            id="sap-clickedTower"
+            currentLocationText=""
+            separatorStyle="Slash"
+            class="sapUiSmallMarginBegin BeadcrumbPos sapUiLargeMarginBottom sapUiTinyMarginTop"
+        >
+            <Link id="_IDGenLink"
+                press="onPressBack"
+                text="{i18n>navScreen}"
+            />
+        </Breadcrumbs>
+            <Table
+                id="idProductsTable"
+                growing="true"
+                growingThreshold="10"
+                paste="onPaste"
+                items="{TableModel>/csvRows}">
+                <headerToolbar>
+                    <OverflowToolbar id="otbSubheader">
+                        <Title id="_IDGenTitle"
+                            text="CSV-DATA"
+                            level="H2"
+                        />
+                        <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+                        <Button
+                            id="editButton"
+                            text="Edit"
+                            type="Transparent"
+                            press="onEdit"
+                        />
+                        <Button
+                            id="saveButton"
+                            text="Save"
+                            type="Transparent"
+                            press="onSave"
+                            visible="false"
+                        />
+                        <Button
+                            id="cancelButton"
+                            text="Cancel"
+                            type="Transparent"
+                            press="onCancel"
+                            visible="false"
+                        />
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column id="_IDGenColumn" width="12em">
+                        <Text id="_IDGenText" text="ID" />
+                    </Column>
+                    <Column id="_IDGenColumn1">
+                        <Text id="_IDGenText6" text="NAME" />
+                    </Column>
+                    <Column id="_IDGenColumn2">
+                        <Text id="_IDGenText7" text="PLACE" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem id="_IDGenColumnListItem" vAlign="Middle">
+                        <cells>
+                            <Text id="_IDGenText8" text="{TableModel>id}" />
+                            <Text id="_IDGenText9" text="{TableModel>name}" />
+                            <Text id="_IDGenText10" text="{TableModel>place}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,45 @@
+<mvc:View controllerName="fileupload.controller.fileView"
+    	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+    	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.ui.unified"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <content>
+    <VBox id="_IDGenVBox" >
+			<ComboBox id="_IDGenComboBox"
+				items="{csvModel>/csvRows}">
+				<core:Item id="_IDGenItem" key="{csvModel>name}" text="{csvModel>name}" />
+			</ComboBox>
+            	<l:VerticalLayout id="_IDGenVerticalLayout">
+		<u:FileUploader
+			id="fileUploader"
+			name="myFileUpload"
+			uploadUrl="upload/"
+            change="onFileChange"
+			tooltip="Upload your file to the local server"
+			uploadComplete="handleUploadComplete"/>
+		<Button id="_IDGenButton1"
+			text="Upload File"
+			press="onUploadPressed"/>
+            <List id="lstPreview" items="{ /parsedRows }">
+<items>
+<CustomListItem id="_IDGenCustomListItem">
+<HBox id="_IDGenHBox">
+<Text id="_IDGenText1" text="{id}" />
+<Text id="_IDGenText2" text=", " />
+<Text id="_IDGenText3" text="{name}" />
+<Text id="_IDGenText4" text=", " />
+<Text id="_IDGenText5" text="{place}" />
+</HBox>
+</CustomListItem>
+</items>
+</List>
+	</l:VerticalLayout>
+	<Button id="_IDGenButton2"
+			text="navFile"
+			press="onNav"/>
+    </VBox>
+		</content>
+    </Page>
+</mvc:View>
